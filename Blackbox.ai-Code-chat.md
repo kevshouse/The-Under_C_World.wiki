@@ -77,5 +77,12 @@ char	*ft_strrchr(const char *s, int c)
 	}
 	return (NULL); // return NULL if not found
 }
+```
+**Summary**
+The function now correctly checks for the last occurrence of a character in a string.
+It handles the character comparison properly by casting to unsigned char.
+The return value is simplified to return NULL directly if the character is not found.
+This implementation should work correctly and efficiently for finding the last occurrence of a character in a string.
+
 
 
