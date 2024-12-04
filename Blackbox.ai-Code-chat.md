@@ -56,7 +56,7 @@ Check for the Null Terminator: The loop should check for the null terminator exp
 
 **Return Early:** You can return last_occurrence directly if found, rather than storing it in a variable.
 
-## Here’s a revised version of your function:##
+## Here’s a revised version of your function:
 ```C
 #include "libft.h"
 
