@@ -18,7 +18,7 @@ char *ft_strrchr(const char *s, int c)
 	{
 		last_occurrence = &s[place]; //& is the address of s[place].
 		return ((char *)last_occurrence);
-	}``
+	}
 
 	place--;
      }
