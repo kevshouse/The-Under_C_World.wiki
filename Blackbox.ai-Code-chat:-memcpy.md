@@ -68,15 +68,15 @@ The function returns a pointer to the destination (dest), allowing for chaining 
 
 ### Important Considerations
 
-Overlapping Memory:
+**Overlapping Memory:**
 The behavior of memcpy is undefined if the source and destination memory regions overlap. For overlapping regions, memmove should be used instead, which handles such cases safely.
 
-Type Safety:
+**Type Safety:**
 Since memcpy operates on void*, it does not provide type safety. Care must be taken to ensure that the correct number of bytes is copied and that the destination has enough space to hold the copied data.
 
-Performance:
+**Performance:**
 While memcpy is generally optimized for performance, the actual speed can depend on the size of the data being copied and the underlying hardware architecture.
 
-In summary,
+**In summary,**
 memcpy is a powerful and efficient function for copying memory in C, with a wide range of use cases in systems programming, data manipulation, and performance optimization.
 
