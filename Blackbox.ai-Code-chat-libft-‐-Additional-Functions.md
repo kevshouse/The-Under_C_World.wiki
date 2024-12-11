@@ -13,12 +13,15 @@ Suggested Order of Development
         ft_substr: This function is foundational for creating substrings and can be reused in other functions.
         ft_strjoin: This function can utilize ft_substr for creating new strings from existing ones.
         ft_strtrim: This function can also leverage ft_substr to trim characters from the start and end of a string.
-        ft_strmapi: This function applies a transformation to each character in a string, which can be useful for creating modified versions of strings.
+        ft_strmapi: This function applies a transformation to each character in a string, which can be useful for 
+creating modified versions of strings.
         ft_striteri: Similar to ft_strmapi, but modifies the string in place. This can be developed after ft_strmapi.
 
     String Splitting and Conversion Functions
-        ft_split: This function can utilize ft_strtrim to clean up the input string before splitting it. It can also use ft_substr to extract substrings based on the delimiter.
-        ft_itoa: This function converts integers to strings. It can be developed after the string manipulation functions since it may require string handling.
+        ft_split: This function can utilize ft_strtrim to clean up the input string before splitting it. It can also use 
+ft_substr to extract substrings based on the delimiter.
+        ft_itoa: This function converts integers to strings. It can be developed after the string manipulation 
+functions since it may require string handling.
 
 Summary of Dependencies
 
@@ -33,4 +36,5 @@ Final Notes
 
     Start with the simpler functions that have fewer dependencies and gradually move to more complex ones.
     Ensure to test each function thoroughly before moving on to the next to catch any issues early.
-    Keep in mind the memory management aspects, especially with malloc, and ensure to handle potential allocation failures gracefully.
+    Keep in mind the memory management aspects, especially with malloc, and ensure to handle potential allocation 
+failures gracefully.
