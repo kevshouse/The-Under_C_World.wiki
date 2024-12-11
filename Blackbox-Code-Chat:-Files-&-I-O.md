@@ -18,17 +18,18 @@ Writing to a File Descriptor
 
 To write to a file descriptor, you can use the write system call. The prototype is:
 
-c
+```c
 
-ssize_t write(int fd, const void *buf, size_t count);
+`ssize_t write(int fd, const void *buf, size_t count);`
 
-    fd: The file descriptor to write to.
-    buf: A pointer to the data you want to write.
-    count: The number of bytes to write.
+    `fd: The file descriptor to write to.`
+    `buf: A pointer to the data you want to write.`
+    `count: The number of bytes to write.`
+```
+`Example: Writing to Standard Output`
 
-Example: Writing to Standard Output
 
-c
+```c
 
 #include <unistd.h>
 
@@ -54,10 +55,10 @@ ssize_t read(int fd, void *buf, size_t count);
     fd: The file descriptor to read from.
     buf: A pointer to a buffer where the read data will be stored.
     count: The maximum number of bytes to read.
+```
+**Example: Reading from Standard Input**
 
-Example: Reading from Standard Input
-
-c
+```c
 
 #include <unistd.h>
 
@@ -82,14 +83,14 @@ int main() {
     return 0;
 
 }
-
-Opening and Closing Files
+```
+**Opening and Closing Files**
 
 To work with files, you need to open them using the open system call and close them with close.
 
-Opening a File
+**Opening a File**
 
-c
+```c
 
 #include <fcntl.h> // For open
 
@@ -103,14 +104,14 @@ if (fd == -1) {
     // Handle error
 
 }
-
+```
     O_WRONLY: Open for writing only.
     O_CREAT: Create the file if it does not exist.
     0644: File permissions (owner can read/write, others can read).
 
-Closing a File
+**Closing a File**
 
-c
+```c
 
 close(fd);
 
@@ -118,7 +119,7 @@ Example: Writing to a File
 
 Here’s a complete example that opens a file, writes to it, and then closes it:
 
-c
+```c
 
 #include <fcntl.h>
 
@@ -147,12 +148,12 @@ int main() {
     return 0;
 
 }
-
+```
 Example: Reading from a File
 
 Here’s how to read from a file:
 
-c
+```c
 
 #include <fcntl.h>
 
@@ -192,7 +193,7 @@ int main() {
     return 0;
 
 }
-
+```
 Summary
 
     Use write to output data to a file descriptor.
