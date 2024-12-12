@@ -130,5 +130,6 @@ int main() {
 }
 
 ```
-### Summary
+
+**Example Summary**
 In this example, the create_item function allocates memory for an Item struct and its members. It checks for allocation failures and ensures that previously allocated memory is freed if an error occurs. The free_item function is responsible for freeing all allocated memory associated with an Item. This approach helps ensure that memory is managed correctly and reduces the risk of memory leaks.
