@@ -74,4 +74,6 @@ Can be developed independently but may benefit from string functions.
 Start with the simpler functions that have fewer dependencies and gradually move to more complex ones.
 Ensure to test each function thoroughly before moving on to the next to catch any issues early.
 Keep in mind the memory management aspects, especially with malloc, and ensure to handle potential allocation failures gracefully.
-![Function dependency graph](https://github.com/kevshouse/The-Under_C_World/blob/main/libft_additional.png)
+
+![Untitled design](https://github.com/user-attachments/assets/9937d750-9f20-4c94-8afe-25c9de915d9b)
+
