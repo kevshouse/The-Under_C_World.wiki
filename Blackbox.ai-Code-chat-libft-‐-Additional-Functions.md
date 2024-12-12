@@ -70,7 +70,6 @@ Can be developed independently but may benefit from string functions.
 ***
 
 ### Final Notes
-
-    Start with the simpler functions that have fewer dependencies and gradually move to more complex ones.
-    Ensure to test each function thoroughly before moving on to the next to catch any issues early.
-    Keep in mind the memory management aspects, especially with malloc, and ensure to handle potential allocation failures gracefully.
+Start with the simpler functions that have fewer dependencies and gradually move to more complex ones.
+Ensure to test each function thoroughly before moving on to the next to catch any issues early.
+Keep in mind the memory management aspects, especially with malloc, and ensure to handle potential allocation failures gracefully.
