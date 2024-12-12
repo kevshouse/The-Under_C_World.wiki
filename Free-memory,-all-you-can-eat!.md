@@ -1,5 +1,6 @@
- Hi BB, What are some best practices in C for ensuring that allocated memory is always freed?
-Great! Since you're working in C, the best practices for managing memory and ensuring that allocated memory is freed, even in the event of failures, are particularly relevant. Here’s a more focused summary of best practices specifically for C:
+_ Hi BB, What are some best practices in C for ensuring that allocated memory is always freed?_
+
+**Great!** Since you're working in C, the best practices for managing memory and ensuring that allocated memory is freed, even in the event of failures, are particularly relevant. Here’s a more focused summary of best practices specifically for C:
 
 ### Best Practices for Memory Management in C
 Check Return Values: Always check the return value of malloc, calloc, or realloc. If the allocation fails, these functions return NULL. Handle this case immediately to avoid dereferencing a NULL pointer.
