@@ -3,6 +3,7 @@ BLACKBOXAI
 When developing the functions for your libft project, it's beneficial to consider the 
 dependencies and potential for code reuse among the functions. Below is a suggested 
 order of development that maximizes the reuse of functions and minimizes redundancy:
+
 Suggested Order of Development
 
 ***
@@ -73,3 +74,4 @@ Can be developed independently but may benefit from string functions.
 Start with the simpler functions that have fewer dependencies and gradually move to more complex ones.
 Ensure to test each function thoroughly before moving on to the next to catch any issues early.
 Keep in mind the memory management aspects, especially with malloc, and ensure to handle potential allocation failures gracefully.
+![Function dependency graph](https://github.com/kevshouse/The-Under_C_World/blob/main/libft_additional.svg)
