@@ -1,5 +1,4 @@
-# BLACKBOXAI Code Chat
-
+ Hi BB, What are some best practices in C for ensuring that allocated memory is always freed?
 Great! Since you're working in C, the best practices for managing memory and ensuring that allocated memory is freed, even in the event of failures, are particularly relevant. Here’s a more focused summary of best practices specifically for C:
 
 ### Best Practices for Memory Management in C
