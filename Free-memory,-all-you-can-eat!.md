@@ -1,5 +1,4 @@
 # BLACKBOXAI Code Chat
-## Free memory, all you can eat!
 
 Great! Since you're working in C, the best practices for managing memory and ensuring that allocated memory is freed, even in the event of failures, are particularly relevant. Here’s a more focused summary of best practices specifically for C:
 
