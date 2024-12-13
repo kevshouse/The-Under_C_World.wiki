@@ -17,7 +17,8 @@ Make sure you have a clear understanding of what the Bonus Functions are. Typica
     ft_lstiter()
     ft_lstmap()
 ```
-Check the project guidelines for specific requirements and expected behavior for each function.
+ Check the project guidelines for specific requirements and expected behavior for each function.
+
 2. Plan Your Data Structures
 
 The Bonus Functions often involve linked lists, so you'll need to define a structure for your list nodes. A typical structure might look like this:
