@@ -1,6 +1,12 @@
+
+[Re libft Bonus Part functions](https://github.com/kevshouse/The-Under_C_World/wiki/Libft-Napoleon-Bonuspart)
+
 You
 
-Looking at your code for 'ft_lstadd_front', I don´t understand how it creates the new node. Your code: "void ft_lstadd_front(t_list **lst, t_list *new) {
+_Q: Looking at your code for 'ft_lstadd_front', I don´t understand how it creates the new node. Your code:_
+
+```c
+void ft_lstadd_front(t_list **lst, t_list *new) {
 
 if (new) {
 
@@ -13,26 +19,33 @@ if (new) {
 
 }
 
-}"
+}
+```
 BLACKBOXAI
 
-I understand your confusion! The ft_lstadd_front function does not create a new node itself; instead, it expects that a new node has already been created before calling this function. The creation of the new node is typically done using the ft_lstnew function, which allocates memory for the new node and initializes its content.
+I understand your confusion! 
+The ft_lstadd_front function does not create a new node itself; instead, it expects that a new node has already been created before calling this function. The creation of the new node is typically done using the ft_lstnew function, which allocates memory for the new node and initializes its content.
 Breakdown of ft_lstadd_front
 
 Here’s a step-by-step explanation of how ft_lstadd_front works:
 
-    Parameters:
-        t_list **lst: This is a pointer to the head pointer of the linked list. It allows the function to modify the head of the list.
-        t_list *new: This is a pointer to the new node that you want to add to the front of the list. This node should already be created using ft_lstnew.
+Parameters:
 
-    Check if the New Node is Valid:
-        The function first checks if new is not NULL. If it is NULL, the function does nothing (since you cannot add a NULL node).
+   _t_list **lst_:
+This is a pointer to the head pointer of the linked list. 
+It allows the function to modify the head of the list.
+   _t_list *new_:
+This is a pointer to the new node that you want to add to the front of the list. 
+This node should already be created using ft_lstnew.
 
-    Linking the New Node:
-        new->next = *lst;: This line sets the next pointer of the new node to point to the current head of the list. This means that the new node will now point to what was previously the first node in the list.
+Check if the New Node is Valid:
+The function first checks if new is not NULL. If it is NULL, the function does nothing (since you cannot add a NULL node).
 
-    Updating the Head of the List:
-        *lst = new;: This line updates the head of the list to point to the new node. Now, the new node is the first node in the list.
+Linking the New Node:
+        _new->next = *lst;_: This line sets the next pointer of the new node to point to the current head of the list. This means that the new node will now point to what was previously the first node in the list.
+
+Updating the Head of the List:
+        _*lst = new;_: This line updates the head of the list to point to the new node. Now, the new node is the first node in the list.
 
 Example Usage
 
