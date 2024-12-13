@@ -6,19 +6,11 @@ You
 _Q: Looking at your code for 'ft_lstadd_front', I don´t understand how it creates the new node. Your code:_
 
 ```c
-void ft_lstadd_front(t_list **lst, t_list *new) {
-
-if (new) {
-
-
-    new->next = *lst; // Point the new node's next to the current head
-
-
-    *lst = new;       // Update the head to the new node
-
-
-}
-
+    void ft_lstadd_front(t_list **lst, t_list *new) {
+    if (new) {
+        new->next = *lst; // Point the new node's next to the current head
+        *lst = new;       // Update the head to the new node
+       }
 }
 ```
 BLACKBOXAI
@@ -51,77 +43,44 @@ Example Usage
 
 To clarify how this works in practice, here’s an example that shows how to create a new node and then add it to the front of the list:
 
-c
+```c
 
 #include <stdio.h>
-
 #include <stdlib.h>
-
 #include "libft.h"
 
-
 // Function to create a new node
-
 t_list *ft_lstnew(void *content) {
-
     t_list *node = malloc(sizeof(t_list));
-
     if (!node) {
-
         return NULL; // Handle allocation failure
-
     }
 
     node->content = content; // Set the content
-
     node->next = NULL;       // Initialize next to NULL
-
     return node;             // Return the new node
-
 }
-
 
 int main() {
-
     t_list *head = NULL; // Initialize the head of the list
-
-
     // Create a new node with some content
-
     int *value1 = malloc(sizeof(int));
-
     *value1 = 42; // Assign a value
-
     t_list *new_node = ft_lstnew(value1); // Create the new node
-
-
     // Add the new node to the front of the list
-
     ft_lstadd_front(&head, new_node);
-
-
     // Print the content of the head node
-
     if (head) {
-
         printf("Head node content: %d\n", *(int *)head->content);
-
     }
 
-
     // Clean up: Free the allocated nodes and their contents
-
     free(new_node->content); // Free the content of the new node
-
     free(new_node);          // Free the node itself
-
     free(head);             // Free the head (which is now NULL)
-
-
     return 0;
-
 }
-
+```
 Summary
 
     The ft_lstadd_front function does not create a new node; it simply adds an already created node to the front of the list.
@@ -153,44 +112,26 @@ Example Code
 
 Here’s a complete example demonstrating these steps:
 
-c
+```c
 
 #include <stdio.h>
-
 #include <stdlib.h>
-
 #include "libft.h" // Ensure this includes your definitions
 
-
 // Function to create a new node
-
 t_list *ft_lstnew(void *content) {
-
     t_list *node = malloc(sizeof(t_list));
-
     if (!node) {
-
         return NULL; // Handle allocation failure
-
     }
-
     node->content = content; // Set the content
-
     node->next = NULL;       // Initialize next to NULL
-
     return node;             // Return the new node
-
 }
-
-
 // Function to add a node to the front of the list
-
-void ft_lstadd_front(t_list **lst, t_list *new) {
-
+    void ft_lstadd_front(t_list **lst, t_list *new) {
     if (new) {
-
         new->next = *lst; // Point the new node's next to the current head
-
         *lst = new;       // Update the head to the new node
 
     }
@@ -252,6 +193,7 @@ int main() {
     return 0;
 
 }
+```
 
 Explanation of the Code
 
