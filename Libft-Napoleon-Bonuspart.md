@@ -89,13 +89,13 @@ _Does 'ft_lstdelone()' clear the contents of a certain node but leave it in plac
 The function ft_lstdelone() is designed to delete a specific node from a linked list, which means it will remove the node from the list and free its memory. Here’s a breakdown of its behavior:
 
     Delete the Node: 
-ft_lstdelone() will free the memory allocated for the node itself, effectively removing it from the linked list.
+* ft_lstdelone() will free the memory allocated for the node itself, effectively removing it from the linked list.
 
-    **Clear the Contents:** 
-If the node contains dynamically allocated content (e.g., a string or another structure), ft_lstdelone() should also free that content if a function pointer is provided to do so. This is typically done by passing a function to ft_lstdelone() that knows how to free the content.
+    Clear the Contents: 
+* If the node contains dynamically allocated content (e.g., a string or another structure), ft_lstdelone() should also free that content if a function pointer is provided to do so. This is typically done by passing a function to ft_lstdelone() that knows how to free the content.
 
     Rejoin the List: 
-The function does not automatically rejoin the remaining parts of the list; instead, it is the responsibility of the caller to ensure that the links between the nodes are maintained. This means that you should handle the pointers in the list to bypass the node being deleted.
+* The function does not automatically rejoin the remaining parts of the list; instead, it is the responsibility of the caller to ensure that the links between the nodes are maintained. This means that you should handle the pointers in the list to bypass the node being deleted.
 
 Example Implementation
 
@@ -187,7 +187,7 @@ void delete_node(t_list **head, t_list *node_to_delete) {
 In summary, ft_lstdelone() deletes a specific node from the linked list, freeing both the node and its contents (if applicable). It does not automatically rejoin the list; you need to manage the pointers to maintain the list's integrity.
 You
 
-_So after using 'ft_lstdelone()', the caller might use ft_listadd_back, citing the start node of the second list part to regain the integrity of a single list?_
+_Q: So after using 'ft_lstdelone()', the caller might use ft_listadd_back, citing the start node of the second list part to regain the integrity of a single list?_
 
 **BLACKBOXAI**
 
