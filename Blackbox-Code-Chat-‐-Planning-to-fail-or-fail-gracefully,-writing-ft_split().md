@@ -803,3 +803,197 @@ Integration:
 The get_next_token() function now uses get_token_length() to determine the length of the token, making it cleaner and more focused.
 Conclusion
 Refactoring your code to include a function like get_token_length() is a good practice, especially when you are trying to adhere to coding standards that limit the number of lines in a function. It enhances readability, maintainability, and compliance with the Norm, making your codebase cleaner and easier to work with.
+
+
+
+You
+
+Is it possible to extract the following code into a function? "// Free previously allocated tokens using a while loop size_t j = 0; while (j < i) { free(buffer[j]); j++; } free(buffer); return NULL; // This case should not happen if ft_strndup is correct "
+
+BLACKBOXAI
+
+Yes, it is definitely possible to extract the code that frees previously allocated tokens into a separate function. This can help improve the readability and maintainability of your code by encapsulating the memory management logic in one place.
+
+Creating a free_tokens Function
+You can create a function called free_tokens that takes the buffer and the number of tokens as parameters. This function will handle the freeing of the allocated memory for the tokens and the buffer itself.
+
+Example Implementation
+Here’s how you can implement this:
+
+
+```c
+
+#include "libft.h"
+#include <stdlib.h>
+
+static void *safe_malloc(size_t size) {
+    void *ptr = malloc(size);
+    if (ptr == NULL) {
+        exit(EXIT_FAILURE); // Exit if memory allocation fails
+    }
+    return ptr;
+}
+
+static size_t count_tokens(const char *s, char c) {
+    size_t count = 0;
+    int inside_tok = 0;
+
+    while (*s) {
+        if (*s != c && !inside_tok) {
+            inside_tok = 1;
+            count++;
+        } else if (*s == c) {
+            inside_tok = 0;
+        }
+        s++;
+    }
+    return count;
+}
+
+static size_t get_token_length(const char **s, char c) {
+    size_t length = 0;
+    while (**s && **s != c) {
+        length++;
+        (*s)++;
+    }
+    return length;
+}
+
+static char *get_next_token(const char **s, char c) {
+    size_t length = get_token_length(s, c);
+    return ft_strndup(*s - length, length); // Duplicate the token
+}
+
+static void free_tokens(char **buffer, size_t count) {
+    size_t j = 0;
+    while (j < count) {
+        free(buffer[j]);
+        j++;
+    }
+    free(buffer);
+}
+
+char **ft_split(const char *s, char c) {
+    size_t token_count;
+    size_t i = 0;
+    char **buffer;
+
+    if (!s) {
+        return NULL;
+    }
+
+    token_count = count_tokens(s, c);
+    buffer = safe_malloc((token_count + 1) * sizeof(char *)); // No NULL check needed
+
+    while (*s) {
+        if (*s != c) {
+            buffer[i] = get_next_token(&s, c);
+            if (!buffer[i]) {
+                free_tokens(buffer, i); // Use the new function to free tokens
+                return NULL; // This case should not happen if ft_strndup is correct
+            }
+            i++;
+        } else {
+            s++;
+        }
+    }
+    buffer[i] = NULL; // Null-terminate the array
+    return buffer;
+}
+
+```
+Explanation of Changes
+free_tokens Function:
+
+This function takes a char **buffer and a size_t count as parameters. It iterates through the buffer, freeing each allocated token, and then frees the buffer itself.
+Integration in ft_split:
+
+In the ft_split function, when a token allocation fails, the free_tokens function is called to handle the cleanup, making the code cleaner and more modular.
+Conclusion
+By extracting the memory freeing logic into a separate function, you enhance the clarity and maintainability of your code. This approach adheres to the principle of single responsibility, where each function has a clear and distinct purpose. It also makes it easier to manage memory and reduces code duplication if you need to free tokens in multiple places in the future.
+
+
+**Now that we've factored a bunch of stuff, my ft_split() is still over 25 lines! :-( **
+
+```c
+char **ft_split(const char *s, char c)
+{
+    size_t token_count;
+    size_t i = 0;
+    char **buffer;
+
+    if (!s)
+		return NULL;
+	token_count = count_tokens(s, c);
+    buffer = safe_malloc((token_count + 1) * sizeof(char *)); // No NULL check needed
+    while (*s)
+		{
+        if (*s != c)
+		{
+            buffer[i] = get_next_token(&s, c);
+            if (!buffer[i]) 
+			{
+                free_tokens(buffer, i); // Use the new function to free tokens
+                return NULL; // This case should not happen if ft_strndup is correct
+            }
+            i++;
+        } 
+        else
+        {
+            s++;
+        }
+    }
+    buffer[i] = NULL; // Null-terminate the array
+    return buffer;
+}
+
+```
+
+Alternative Approach
+One way to reduce the line count while adhering to the Norm is to remove unnecessary whitespace and combine some of the logic without combining variable declarations. Here’s a revised version of your ft_split function that maintains compliance with the Norm:
+
+```c
+
+
+char **ft_split(const char *s, char c) {
+    size_t token_count;
+    size_t i = 0;
+    char **buffer;
+
+    if (!s) return NULL; // Keep this line as is for clarity
+    token_count = count_tokens(s, c);
+    buffer = safe_malloc((token_count + 1) * sizeof(char *)); // No NULL check needed
+    while (*s) {
+        if (*s != c) {
+            buffer[i] = get_next_token(&s, c);
+            if (!buffer[i]) {
+                free_tokens(buffer, i); // Use the new function to free tokens
+                return NULL; // This case should not happen if ft_strndup is correct
+            }
+            i++;
+        } else s++; // Keep this line compact
+    }
+    buffer[i] = NULL; // Null-terminate the array
+    return buffer;
+}
+
+```
+
+Key Adjustments
+Whitespace Management:
+
+Ensure that there are no unnecessary blank lines or excessive indentation that could increase the line count.
+Single-Line Return:
+
+The if (!s) return NULL; line is already compact and clear.
+Maintain Clarity:
+
+The logic remains clear and easy to follow, which is important for maintainability.
+Final Thoughts
+If you still need to reduce the line count further, consider whether any comments can be removed or if any additional whitespace can be trimmed without sacrificing clarity. However, be cautious not to make the code too compact, as it can affect readability.
+
+If you have specific lines that you think could be combined or adjusted further, feel free to share, and I can help refine them!
+
+
+
+
