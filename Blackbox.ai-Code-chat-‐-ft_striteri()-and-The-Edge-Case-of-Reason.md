@@ -86,10 +86,10 @@ When implementing your version of ft_striteri(), it's important to consider vari
 
 Here are the scenarios you should consider:
 
-### Empty String:
+* Empty String:
  If the string is a single byte containing only the null terminator ('\0'), it represents an empty string. In this case, your function should handle it gracefully, as there are no characters to iterate over.
 
-### Single Character String:
+* Single Character String:
  If the string contains one character followed by a null terminator (e.g., 'a'), your function should correctly apply the provided function to that single character.
 
 Example Implementation
@@ -110,10 +110,12 @@ void ft_striteri(char *s, void (*f)(unsigned int, char *)) {
 }
 ```
 
-### Edge Case Handling
-Check for NULL: The function checks if the string pointer s or the function pointer f is NULL. This prevents dereferencing a null pointer, which would lead to undefined behavior.
+**Edge Case Handling**
+* Check for NULL: 
+The function checks if the string pointer _s_ or the function pointer _f_ is NULL. This prevents dereferencing a null pointer, which would lead to undefined behavior.
 
-Iteration: The loop iterates over the string until it encounters the null terminator. If the string is empty (i.e., s points to '\0'), the loop will not execute, and the function will return immediately.
+* Iteration:
+The loop iterates over the string until it encounters the null terminator. If the string is empty (i.e., _s_ points to '\0'), the loop will not execute, and the function will return immediately.
 
 ### Conclusion
 In summary, yes, you should consider a single-byte string (especially an empty string) as an edge case in your implementation of ft_striteri(). By checking for NULL pointers and handling the iteration correctly, you can ensure that your function behaves as expected in these scenarios.
