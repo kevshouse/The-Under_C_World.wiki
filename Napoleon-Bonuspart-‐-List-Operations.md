@@ -7,7 +7,7 @@ _Q: Looking at your code for 'ft_lstadd_front', I don´t understand how it creat
 
 ```c
     void ft_lstadd_front(t_list **lst, t_list *new) {
-    if (new) {
+       if (new) {
         new->next = *lst; // Point the new node's next to the current head
         *lst = new;       // Update the head to the new node
        }
@@ -133,63 +133,37 @@ t_list *ft_lstnew(void *content) {
     if (new) {
         new->next = *lst; // Point the new node's next to the current head
         *lst = new;       // Update the head to the new node
-
     }
-
 }
 
 
 int main() {
 
     t_list *head = NULL; // Initialize the head of the list
-
-
     // Create the first node
-
     int *value1 = malloc(sizeof(int));
-
     *value1 = 42; // Assign a value
-
     t_list *first_node = ft_lstnew(value1); // Create the first node
-
-
     // Add the first node to the list (it becomes the head)
-
     ft_lstadd_front(&head, first_node);
 
-
     // Create the second node
-
     int *value2 = malloc(sizeof(int));
-
     *value2 = 84; // Assign a value
-
     t_list *second_node = ft_lstnew(value2); // Create the second node
 
-
     // Link the second node to the first node
-
     head->next = second_node; // Set the next of the first node to the second node
 
-
     // Print the contents of the list
-
     printf("First node content: %d\n", *(int *)head->content);
-
     printf("Second node content: %d\n", *(int *)head->next->content);
 
-
     // Clean up: Free the allocated nodes and their contents
-
     free(first_node->content); // Free the content of the first node
-
     free(first_node);          // Free the first node itself
-
     free(second_node->content); // Free the content of the second node
-
     free(second_node);         // Free the second node itself
-
-
     return 0;
 
 }
