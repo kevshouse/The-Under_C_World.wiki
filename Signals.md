@@ -9,4 +9,31 @@ With that in mind, one may use signals to provide communication between a progra
    Reporting asynchronous events, e.g. keypress like cntrl+C.
    Prompting action base on an event.
    Terminating a program.
+
+**Signal Propagation:**
+
+```   cntrl-> OS -> process (in context) ```
+
+``` process--(signal)-->process ```
+
+e.g.
+
+``` process--(sigkill)-->process ```
+
+**Signal Handling:**
+   Defined in the C standard library...
+   psignal() returns a message describing a signal.
+
+**Example:**
+    SIGINT: After a cntrl+C event to interrupt a process.
+    SIGKILL: Terminates a process immediately.
+    SIGALRM: Sent after interval timeout of alarmd() expires.
+    SIGCHLD: Child to parent signal sent on child termination.
+
+***
+
+
+
+
+
              
