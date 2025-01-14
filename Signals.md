@@ -25,10 +25,23 @@ e.g.
    psignal() returns a message describing a signal.
 
 **Example:**
-    SIGINT: After a cntrl+C event to interrupt a process.
-    SIGKILL: Terminates a process immediately.
-    SIGALRM: Sent after interval timeout of alarmd() expires.
-    SIGCHLD: Child to parent signal sent on child termination.
+
+```c 
+SIGINT:
+ ```
+ Sent after a cntrl+C event to interrupt a process.
+```c 
+SIGKILL:
+```
+Terminates a process immediately.
+```c
+SIGALRM:
+```
+Sent after interval timeout of alarmd() expires.
+```c
+SIGCHLD:
+```
+Child to parent signal sent on child termination.
 
 ***
 
