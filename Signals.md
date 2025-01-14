@@ -24,7 +24,7 @@ e.g.
    Defined in the C standard library...
    psignal() returns a message describing a signal.
 
-**Example:**
+**Examples:**
 
 ```c 
 SIGINT:
