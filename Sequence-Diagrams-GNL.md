@@ -68,9 +68,9 @@ main() -> get_next_line()
           get_next_line() -> read_update_buffer()
                              read_update_buffer() -> ft_strchr()
                              read_update_buffer() -> ft_strjoin()
-get_next_line() -> extract_line()
-                   extract_line() -> ft_substr()
-                   extract_line() -> ft_strdup()
+          get_next_line() -> extract_line()
+                             extract_line() -> ft_substr()
+                             extract_line() -> ft_strdup()
 
 ``` 
 
