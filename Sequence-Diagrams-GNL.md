@@ -8,9 +8,9 @@
        | 1. Open file "test.txt"
        | 2. Initialize line variable
        | 3. Loop until end of file
-       |    3.1 Call get_next_line(fd)
-       |    3.2 Print line
-       |    3.3 Free line
+       |       3.1 Call get_next_line(fd)
+       |       3.2 Print line
+       |       3.3 Free line
        | 4. Close file
        | 5. Return 0
 +---------------+
