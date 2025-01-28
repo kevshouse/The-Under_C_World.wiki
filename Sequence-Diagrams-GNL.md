@@ -23,8 +23,10 @@
        | 2. Call read_update_buffer(fd, &buffer)
        | 3. If buffer is NULL, return NULL
        | 4. Find newline character in buffer
-       |    4.1 If newline character is found, call extract_line(&buffer, nl)
-       |    4.2 If newline character is not found, return entire buffer
+       |    4.1 If newline character is found, 
+                   call extract_line(&buffer, nl)
+       |    4.2 If newline character is not found, 
+                   return entire buffer
        | 5. Return line
 +---------------+
 
@@ -34,8 +36,8 @@
        |
        | 1. Allocate temporary buffer
        | 2. Loop until newline character is found or end of file
-       |    2.1 Read from file descriptor into temporary buffer
-       |    2.2 Join temporary buffer with existing buffer
+       |       2.1 Read from file descriptor into temporary buffer
+       |       2.2 Join temporary buffer with existing buffer
        | 3. Free temporary buffer
        | 4. Return updated buffer
 +--------------------+
