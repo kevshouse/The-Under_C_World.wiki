@@ -55,6 +55,7 @@ using HDLs like Verilog or VHDL instead of C.
 overhead.
 Example in C
 Here’s a simple example of a circular buffer using a linked list in C:
+
 ```c
 #include <stdio.h>
 #include <stdlib.h>
@@ -134,7 +135,7 @@ HDLs allow designers to describe hardware at different levels of abstraction:
 ○ Focuses on "what" the circuit does, not "how" it does it.
 ○ Example: Describing an adder in terms of its inputs and outputs.
 2. Register-Transfer Level (RTL):
-○ Describes the flow of data between registers and the operations performed on th
+○ Describes the flow of data between registers and the operations performed on the
 data.
 ○ Used for synthesis, as it provides enough detail to generate actual hardware.
 ○ Example: Describing how data moves through a pipeline in a CPU.
@@ -144,7 +145,7 @@ data.
 ○ Example: Defining a circuit using logic gates like AND, OR, and NO
 4. Gate Level:
 ○ Describes the circuit using specific logic gates and their connection
-○ Used for detailed simulation and verificatio
+○ Used for detailed simulation and verification
 ○ Example: Describing a circuit using NAND or NOR gates.
 
 ### **Key Features of HDLs**
@@ -245,11 +246,11 @@ ALU, registers, memory, I/O) and how data flows between the
 ○ Each bit (or group of bits) in the control word corresponds to a specific contr
 signal.
 ○ For example:
-■ Bit 0: Enable ALU
-■ Bit 1: Enable Register A
-■ Bit 2: Enable Memory Bus
-■ Bit 3: Set ALU operation to ADD
-■ And so on.
+| Bit 0: Enable ALU
+| Bit 1: Enable Register A
+| Bit 2: Enable Memory Bus
+| Bit 3: Set ALU operation to ADD
+| And so on.
 3. Execution Cycle:
 ○ The CPU fetches the next control word from the circular buffer.
 ○ The control word is decoded, and the corresponding control signals are applied to
@@ -266,12 +267,12 @@ making it easy to debug and extend.
 
 ### **Example: Control Word Implementation**
 Let’s say your virtual CPU has the following control signals:
-● ALU_ENABLE: Enable the ALU.
-● REG_A_ENABLE: Enable Register A.
-● REG_B_ENABLE: Enable Register B.
-● MEM_ENABLE: Enable the memory bus.
+* ALU_ENABLE: Enable the ALU.
+* REG_A_ENABLE: Enable Register A.
+* REG_B_ENABLE: Enable Register B.
+* MEM_ENABLE: Enable the memory bus.
 
-● ALU_OP: A 2-bit field to specify the ALU operation (e.g., 00 = ADD, 01 = SUB, 10 = AND, 11
+* ALU_OP: A 2-bit field to specify the ALU operation (e.g., 00 = ADD, 01 = SUB, 10 = AND, 11
 OR).
 A control word might look like this (as a bit pattern):
 ```
@@ -279,9 +280,9 @@ ALU_ENABLE | REG_A_ENABLE | REG_B_ENABLE | MEM_ENABLE | ALU_OP
 1 | 1 | 0 | 0 | 00
 ```
 This control word would:
-● Enable the ALU and Register A.
-● Set the ALU operation to ADD.
-● Disable Register B and the memory bus.
+* Enable the ALU and Register A.
+* Set the ALU operation to ADD.
+* Disable Register B and the memory bus.
 
 Implementation in C
 Here’s a simplified example of how you might implement this in
@@ -396,9 +397,9 @@ improvements.
 use.
 ○ Each circular buffer corresponds to a specific instruction format or lengt
 ○ For example:
-■ Opcode 00 selects Buffer A (for 8-bit instructions).
-■ Opcode 01 selects Buffer B (for 16-bit instructions).
-■ Opcode 10 selects Buffer C (for 32-bit instructions).
+| Opcode 00 selects Buffer A (for 8-bit instructions).
+| Opcode 01 selects Buffer B (for 16-bit instructions).
+| Opcode 10 selects Buffer C (for 32-bit instructions).
 
 2. Variable-Length Instructions:
 ○ Each circular buffer stores control words (bit patterns) that correspond to the steps
@@ -618,34 +619,37 @@ printf("Executing Microinstruction: %04X\n", control_signals);
 }
 }
 ```
+
 2. Pipelining
-Pipelining is a technique used to improve CPU throughput by overlapping the execution of multiple
+    Pipelining is a technique used to improve CPU throughput by overlapping the execution of multiple
 instructions. It divides the instruction execution process into stages (e.g., fetch, decode, execute,
 writeback), allowing different stages of multiple instructions to be processed simultaneously.
 Key Concepts:
-● Pipeline Stages: Break the instruction execution into discrete steps.
-● Hazards:
-○ Structural Hazards: Resource conflicts (e.g., two instructions needing the ALU at t
+* Pipeline Stages: Break the instruction execution into discrete steps.
+* Hazards:
+** Structural Hazards: Resource conflicts (e.g., two instructions needing the ALU at the
 same time).
-○ Data Hazards: Dependencies between instructions (e.g., one instruction waiting for
+** Data Hazards: Dependencies between instructions (e.g., one instruction waiting for
 the result of another).
-○ Control Hazards: Caused by branches or jumps.
+** Control Hazards: Caused by branches or jumps.
 
 Implementation in Your Design:
 1. Pipeline Registers:
-○ Use registers to hold intermediate results between pipeline stages.
-○ Example: FetchDecodeRegister, DecodeExecuteRegister, etc.
-2. Pipeline Control:
-○ Implement logic to handle hazards (e.g., stalling, forwarding).
-3. Example Pipeline Stages:
-○ Fetch: Read the next instruction from memory.
-○ Decode: Decode the instruction and fetch operands.
-○ Execute: Perform the operation (e.g., ALU computation).
 
-○ Memory Access: Read/write data from/to memory.
-○ Writeback: Store the result in a register.
+* Use registers to hold intermediate results between pipeline stages.
+    Example: FetchDecodeRegister, DecodeExecuteRegister, etc.
+2. Pipeline Control:
+*  Implement logic to handle hazards (e.g., stalling, forwarding).
+3. Example Pipeline Stages:
+* Fetch: Read the next instruction from memory.
+* Decode: Decode the instruction and fetch operands.
+* Execute: Perform the operation (e.g., ALU computation).
+
+* Memory Access: Read/write data from/to memory.
+* Writeback: Store the result in a register.
 
 Example:
+
 ```c
 typedef struct {
 uint8_t opcode;
@@ -745,11 +749,11 @@ _**I also recall thar Lyn Conway developed "out of order processing" for use in 
 _**360/70/XA architectures, That would be interesting to explore.**_
 Yes, out-of-order (OoO) processing is a fascinating and powerful technique used in modern CPUs to
 improve performance by executing instructions in an order that maximizes resource utilization,
-rather than strictly following the program order. Lynn Conway, along with others, played a significa
+rather than strictly following the program order. Lynn Conway, along with others, played a significant
 role in advancing this concept, particularly in the context of the IBM 360/91 and later architectures.
 
-Let’s dive into how out-of-order processing works and how you can explore it in your virtual CPU
-design.
+**Let’s dive into how out-of-order processing works and how you can explore it in your virtual CPU**
+**design.**
 
 ### What is Out-of-Order Processing?
 Out-of-order processing allows a CPU to reorder the execution of instructions dynamically at runtime
@@ -758,46 +762,46 @@ program's logical correctness is maintained (i.e., the results are the same as i
 executed in order).
 **Key Components of Out-of-Order Processing:**
 1. Instruction Fetch and Decode:
-○ Instructions are fetched from memory and decoded into micro-operations (μops).
+    Instructions are fetched from memory and decoded into micro-operations (μops).
 2. Instruction Window (Reorder Buffer):
-○ Decoded instructions are placed in an instruction window, where they wait for their
+    Decoded instructions are placed in an instruction window, where they wait for their
 operands to become available.
 
 3. Register Renaming:
-○ Eliminates false dependencies (WAR and WAW hazards) by assigning temporary
+    Eliminates false dependencies (WAR and WAW hazards) by assigning temporary
 registers to instructions.
 4. Scheduling and Dispatching:
-○ A scheduler selects ready instructions (those whose operands are available) and
+    A scheduler selects ready instructions (those whose operands are available) and
 dispatches them to execution units.
 
 5. Execution Units:
-○ Instructions are executed in parallel by specialized units (e.g., ALU, FPU, load/store
+    Instructions are executed in parallel by specialized units (e.g., ALU, FPU, load/store
 units).
 6. Commit (Retirement):
-○ Instructions are retired in program order, ensuring logical correctness.
+    Instructions are retired in program order, ensuring logical correctness.
 
 How Out-of-Order Processing Works
 1. Fetch and Decode:
-○ Instructions are fetched from memory and decoded into μops.
+    Instructions are fetched from memory and decoded into μops.
 2. Register Renaming:
-○ The CPU renames architectural registers (e.g., R1, R2) to physical registers to avoid
+    The CPU renames architectural registers (e.g., R1, R2) to physical registers to avoid
 false dependencies.
 3. Dispatch to Reservation Stations:
-○ Instructions are dispatched to reservation stations, where they wait for their
+    Instructions are dispatched to reservation stations, where they wait for their
 operands to become available.
 
 4. Execution:
-○ Once operands are ready, instructions are sent to execution units out of order.
+    Once operands are ready, instructions are sent to execution units out of order.
 5. Writeback:
-○ Results are written back to physical registers.
+    Results are written back to physical registers.
 6. Commit:
-○ Instructions are retired in program order, updating the architectural state.
+    Instructions are retired in program order, updating the architectural state.
 
 Implementing Out-of-Order Processing in Your Virtual CPU
 To explore out-of-order processing in your virtual CPU, you can simulate the key components
 mentioned above. Here’s a high-level approach:
 1. Instruction Fetch and Decode
-● Fetch instructions from memory and decode them into μops.
+   Fetch instructions from memory and decode them into μops.
 Example:
 
 ```C
@@ -808,16 +812,23 @@ uint8_t dest_reg;
 uint8_t src_reg1;
 uint8_t src_reg2;
 } MicroOp;
+
 ```
 
 2. Register Renaming
-● Use a mapping table to rename architectural registers to physical registers.
-● Example:
-● c
-● uint8_t register_mapping[8]; // Map architectural registers (R0-R7) to physical registers
+   Use a mapping table to rename architectural registers to physical registers.
+ Example:
+
+```c
+
+uint8_t register_mapping[8]; // Map architectural registers (R0-R7) to physical registers
+```
+
 3. Reservation Stations
-● Create a data structure to hold instructions waiting for operands.
-● Example:
+   Create a data structure to hold instructions waiting for operands.
+ Example:
+
+
 ```c
 typedef struct {
 MicroOp op;
@@ -828,14 +839,16 @@ uint8_t phys_src_reg2;
 uint8_t src1_ready;
 uint8_t src2_ready;
 } ReservationStation;
+
 ```
 
 
-● ReservationStation stations[10]; // Example: 10 reservation stations
+ReservationStation stations[10]; // Example: 10 reservation stations
 4. Scheduler
-● Implement a scheduler that selects ready instructions and dispatches them to execution
+   Implement a scheduler that selects ready instructions and dispatches them to execution
 units.
 Example:
+
 ```c
 
 void schedule()
@@ -852,21 +865,23 @@ execute(stations[i]);
 }
 }
 }
+```
 5. Execution Units
-● Simulate execution units (e.g., ALU, FPU).
-● Example:
-●
-● c
-●
+  Simulate execution units (e.g., ALU, FPU).
+  Example:
+
+```c
+
 void execute(ReservationStation station) {
 uint8_t result = station.op.src_reg1 + station.op.src_reg2; // Example: ADD operation
 writeback(station.phys_dest_reg, result);
 }
+
 ```
 6. Writeback and Commit
+   Write results back to physical registers and retire instructions in program order.
+Example:
 
-● Write results back to physical registers and retire instructions in program order.
-● Example:
 ```c
 
 void writeback(uint8_t phys_reg, uint8_t value)
@@ -877,10 +892,12 @@ void commit()
 {
 // Retire instructions in program order
 }
+
 ```
 
 Example: Simplified Out-of-Order Pipeline
 Here’s a simplified example of how you might implement out-of-order processing in
+
 ```c
 #include <stdio.h>
 #include <stdint.h>
@@ -934,6 +951,7 @@ stations[i].op.opcode = 0; // Mark station as free
 }
 }
 }
+
 int main() {
 MicroOp op1 = {0x01, 1, 2, 3}; // ADD R1, R2, R3
 MicroOp op2 = {0x01, 4, 1, 5}; // ADD R4, R1, R5
@@ -945,22 +963,23 @@ dispatch(op2);
 schedule();
 return 0;
 }
+
 ```
 
 Challenges and Considerations
 1. Complexity:
-○ Out-of-order processing adds significant complexity to the CPU desig
-○ Simulating it in software requires careful management of dependencies and
+ Out-of-order processing adds significant complexity to the CPU desig
+ Simulating it in software requires careful management of dependencies and
 resource conflict
 2. Performance Overhead:
-○ The simulation itself may introduce overhead, especially for large instruction
+ The simulation itself may introduce overhead, especially for large instruction
 windows.
 3. Correctness:
-○ Ensuring that instructions are retired in the correct order is critical for maintaining
+Ensuring that instructions are retired in the correct order is critical for maintaining
 program correctness.
 
 4. Scalability:
-○ As the number of instructions and execution units increases, the design becomes
+ As the number of instructions and execution units increases, the design becomes
 more challenging to manage.
 
 **Conclusion**
