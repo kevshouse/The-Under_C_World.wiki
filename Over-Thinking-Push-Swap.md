@@ -12,7 +12,7 @@ The user is interested in using a circular array. The article mentions a circula
 
 I should outline the steps: duplicate stack A into an array, sort it, assign indices, push elements to B, then calculate moves based on rotations needed to position each element correctly in A. Also, mention optimizations like combining rotations (rr/rrr) and handling the minimum element's position. The circular nature allows efficient rotations, which is crucial for minimizing move counts. </think>
 
-Approach to Sorting with Two Stacks (A and B) Using a Circular Array
+### **Approach to Sorting with Two Stacks (A and B) Using a Circular Array**
 
 1. Core Concept: Target Positions via a Sorted Array
 
